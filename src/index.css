@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply font-sora bg-background text-textmain;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sora tracking-tight;
+  }
+}
+
+@layer utilities {
+  .font-instrument {
+    font-family: 'Instrument Serif', serif;
+  }
+  
+  .font-fira {
+    font-family: 'Fira Code', monospace;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(123, 97, 255, 0.4);
+  }
+
+  .magnetic-btn {
+    @apply relative overflow-hidden inline-flex items-center justify-center transition-all duration-300 ease-magnetic hover:scale-[1.03];
+  }
+  
+  .magnetic-btn::before {
+    content: '';
+    @apply absolute inset-0 bg-white/20 translate-y-full transition-transform duration-300 ease-magnetic rounded-full;
+  }
+  
+  .magnetic-btn:hover::before {
+    @apply translate-y-0;
+  }
+
+  .hover-lift {
+    @apply transition-transform duration-300 ease-magnetic hover:-translate-y-[1px];
+  }
+}
+
+/* Custom styles for animations if needed */
+.clip-path-reveal {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+}
